@@ -123,7 +123,7 @@ export const Navbar: React.FC = () => {
         {/* Primary Action */}
         <div className="hidden shrink-0 items-center gap-4 lg:flex">
           <a
-            href="https://google.com"
+            href="https://script.google.com/macros/s/AKfycbzn9sT9PtObXyST4FV2tj5-c1pKAxfTlyTPv5nOTkI-dAoOd5sIyUm9yumJ0S8UBLAhiw/exec"
             target="_blank"
             rel="noopener noreferrer"
             className="whitespace-nowrap px-2 py-2 text-[13.5px] font-bold text-[#0B3B2B] transition-colors duration-200 hover:text-[#165B43]"
@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
             </a>
           ))}
           <a
-            href="https://google.com"
+            href="https://script.google.com/macros/s/AKfycbzn9sT9PtObXyST4FV2tj5-c1pKAxfTlyTPv5nOTkI-dAoOd5sIyUm9yumJ0S8UBLAhiw/exec"
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMobile}
