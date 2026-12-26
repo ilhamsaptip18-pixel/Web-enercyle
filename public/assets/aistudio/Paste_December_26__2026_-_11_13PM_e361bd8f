@@ -1,0 +1,3508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enercyle — From Enemy to Energy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Design unit on 1280x800 frame */
+      --u: min(calc(100vh / 800), calc(100vw / 716));
+      --cream: #F7F5EF;
+      --white: #F9F9F9;
+      --body: rgba(249, 249, 249, 0.88);
+      --bg: #0a0b0c;
+      --cloud-grey: #e2dedd;
+      --ink: #0D261C;
+      --muted-grey: #517A68;
+
+      /* Unified Enercyle Brand Palette */
+      --ec-primary: #092117;
+      --ec-primary-dark: #071A12;
+      --ec-forest: #153B2E;
+      --ec-accent: #1D7650;
+      --ec-surface: #FFFFFF;
+      --ec-surface-soft: #F8FAF9;
+      --ec-border-soft: #E3E8E5;
+
+      /* Unified Typography Hierarchy */
+      --font-display: 'Exo 2', 'Plus Jakarta Sans', sans-serif;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      /* Text shadows scaled with design unit */
+      --shadow-headline: 0 calc(12 * var(--u)) calc(32 * var(--u)) rgba(0, 0, 0, 0.5);
+      --shadow-ui: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.48);
+      --shadow-eyebrow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: var(--font-ui);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    section[id],
+    main[id],
+    footer[id],
+    div[id="about"] {
+      scroll-margin-top: 88px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--cloud-grey);
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    /* ==========================================================================
+       Scroll Track & Sticky Video Scene
+       ========================================================================== */
+    .track {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg);
+      /* Height is calculated dynamically in JS: end + viewport */
+    }
+
+    .scene {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .scene video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Very light top/bottom tint (black at 2-12%) */
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.12) 0%,
+        rgba(0, 0, 0, 0.02) 28%,
+        rgba(0, 0, 0, 0.02) 72%,
+        rgba(0, 0, 0, 0.12) 100%
+      );
+    }
+
+    /* ==========================================================================
+       Scrolling Content Overlay (Desktop)
+       ========================================================================== */
+    .content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Intro Block: top 940/8 vh, centred, 1280u wide */
+    .intro {
+      position: absolute;
+      top: calc(940 / 8 * 1vh);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(1280 * var(--u)), 100%);
+      text-align: center;
+      padding: 0 calc(20 * var(--u));
+    }
+
+    .eyebrow {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: calc(7.4 * var(--u));
+      letter-spacing: 0.304em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: var(--shadow-eyebrow);
+      margin-bottom: calc(16 * var(--u));
+      display: block;
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(56 * var(--u));
+      line-height: calc(62 * var(--u));
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: var(--shadow-headline);
+      letter-spacing: -0.01em;
+    }
+
+    .headline span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* Feature Blocks: 300u wide */
+    .feature {
+      position: absolute;
+      width: calc(300 * var(--u));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-icon {
+      width: calc(34 * var(--u));
+      height: calc(34 * var(--u));
+      margin-bottom: calc(30 * var(--u));
+      filter: drop-shadow(0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.45));
+      flex-shrink: 0;
+    }
+
+    .feature-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: calc(19.6 * var(--u));
+      line-height: calc(20 * var(--u));
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: var(--shadow-ui);
+      margin-bottom: calc(12 * var(--u));
+    }
+
+    .feature-title .line {
+      display: block;
+    }
+
+    .feature-body {
+      font-family: var(--font-ui);
+      font-weight: 400;
+      font-size: calc(12.3 * var(--u));
+      line-height: calc(15.4 * var(--u));
+      color: var(--body);
+      text-shadow: var(--shadow-ui);
+    }
+
+    .feature-body .line {
+      display: block;
+    }
+
+    /* Mirror Alignment Rules */
+    .feature--left {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .feature--right {
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .feature--center {
+      text-align: center;
+      align-items: center;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Row 1: 1500/8 vh, 78u from axis */
+    .feature--r1-left {
+      top: calc(1500 / 8 * 1vh);
+      right: calc(50% + 78 * var(--u));
+    }
+
+    .feature--r1-right {
+      top: calc(1500 / 8 * 1vh);
+      left: calc(50% + 78 * var(--u));
+    }
+
+    /* Row 2: 1759/8 vh, 88u from axis */
+    .feature--r2-left {
+      top: calc(1759 / 8 * 1vh);
+      right: calc(50% + 88 * var(--u));
+    }
+
+    .feature--r2-right {
+      top: calc(1759 / 8 * 1vh);
+      left: calc(50% + 88 * var(--u));
+    }
+
+    /* ==========================================================================
+       After the Clouds: Mission / Trust Section
+       ========================================================================== */
+    .trust {
+      position: relative;
+      z-index: 3;
+      margin-top: -34vh;
+      background-color: #FFFFFF;
+      color: var(--ink);
+    }
+
+    /* 34vh gradient from transparent to #FFFFFF */
+    .trust::before {
+      content: "";
+      position: absolute;
+      top: -34vh;
+      left: 0;
+      right: 0;
+      height: 34vh;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+      pointer-events: none;
+    }
+
+    .trust-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 64px 140px;
+    }
+
+    .trust-header {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(20, 21, 22, 0.16);
+    }
+
+    .trust-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(34px, 4.4vw, 60px);
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .trust-title span {
+      display: block;
+    }
+
+    .trust-title .muted {
+      color: var(--muted-grey);
+    }
+
+    .trust-note {
+      font-family: var(--font-ui);
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(20, 21, 22, 0.7);
+    }
+
+    /* About Us Section (Replacing Testimonials) */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 64px;
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(20, 21, 22, 0.16);
+      align-items: center;
+    }
+
+    .about-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: #d2cecc;
+      box-shadow: 0 20px 48px rgba(20, 21, 22, 0.1);
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .about-text {
+      font-family: var(--font-ui);
+      font-weight: 400;
+      font-size: clamp(16px, 1.45vw, 19px);
+      line-height: 1.6;
+      color: rgba(20, 21, 22, 0.85);
+      max-width: 540px;
+    }
+
+    /* Reveal / Fade-up animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay {
+      transition-delay: 0.15s;
+    }
+
+    /* Partner / Logo Marquee */
+    .marquee-section {
+      padding: 56px 0 0;
+      overflow: hidden;
+    }
+
+    .marquee-label {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(20, 21, 22, 0.55);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .marquee-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 29s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding-right: 48px;
+    }
+
+    .partner-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 160px;
+      height: 64px;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .partner-logo img {
+      max-width: 100%;
+      max-height: 44px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    /* ==========================================================================
+       Portrait (<= 609px wide, or any portrait aspect)
+       ========================================================================== */
+    @media (max-width: 609px), (orientation: portrait) {
+      :root {
+        --u: min(calc(100vw / 390), 1.6px);
+      }
+
+      .content {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 112vh;
+        padding-bottom: 0;
+        padding-left: 22px;
+        padding-right: 22px;
+        /* Pull content up over the sticky scene */
+        margin-top: -100vh;
+        margin-top: -100lvh;
+      }
+
+      .intro {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        padding: 0;
+      }
+
+      .eyebrow {
+        font-size: max(11px, calc(10 * var(--u)));
+        margin-bottom: calc(14 * var(--u));
+      }
+
+      .headline {
+        font-size: clamp(34px, calc(46 * var(--u)), 72px);
+        line-height: 1.04;
+      }
+
+      .headline span {
+        white-space: normal;
+      }
+
+      .feature,
+      .feature--left,
+      .feature--right,
+      .feature--r1-left,
+      .feature--r1-right,
+      .feature--r2-left,
+      .feature--r2-right {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        max-width: 340px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .feature--r1-left {
+        margin-top: 24vh;
+      }
+
+      .feature + .feature {
+        margin-top: 16vh;
+      }
+
+      .feature-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 18px;
+      }
+
+      .feature-title {
+        font-size: 20px;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+
+      .feature-body {
+        font-size: 14px;
+        line-height: 1.48;
+      }
+
+      /* Inline flow for titles & bodies on portrait */
+      /* About & Marquee portrait layout */
+      .trust-inner {
+        padding: 24px 22px 96px;
+      }
+
+      .trust-header {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-bottom: 32px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 0;
+      }
+
+      .marquee-group {
+        gap: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* ==========================================================================
+       Scoped Styles: Product & Services Section (.ec-results-section)
+       Isolated with .ec- prefix so it never affects existing website sections.
+       ========================================================================== */
+    .ec-results-section {
+      --ec-bg: #FDFDFD;
+      --ec-ink: #092117;
+      --ec-lead: #153B2E;
+      --ec-accent: #1D7650;
+      --ec-border: rgba(21, 59, 46, 0.16);
+      --ec-font: var(--font-ui);
+
+      position: relative;
+      z-index: 4;
+      background-color: var(--ec-bg);
+      color: var(--ec-ink);
+      font-family: var(--ec-font);
+      padding: 96px 24px 112px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .ec-results-section *,
+    .ec-results-section *::before,
+    .ec-results-section *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-results-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header */
+    .ec-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .ec-results-section .ec-headline {
+      font-family: var(--ec-font);
+      font-weight: 700;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ec-ink);
+      margin: 0 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 0.28em;
+      row-gap: 0.08em;
+    }
+
+    .ec-headline .ec-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .ec-results-section.is-visible .ec-headline .ec-word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ec-lead {
+      font-family: var(--ec-font);
+      font-weight: 300;
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.6;
+      color: var(--ec-lead);
+      margin: 0 auto;
+      max-width: 660px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s,
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+    }
+
+    .ec-results-section.is-visible .ec-lead {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Center horizontal divider */
+    .ec-divider {
+      width: 100%;
+      max-width: 240px;
+      height: 1px;
+      background-color: var(--ec-border);
+      margin: 40px auto 52px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.38s;
+    }
+
+    .ec-results-section.is-visible .ec-divider {
+      transform: scaleX(1);
+    }
+
+    /* Cards Grid */
+    .ec-cards {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .ec-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 30px 26px 26px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 500px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(11, 41, 29, 0.12);
+
+      /* Entrance state */
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s ease;
+      will-change: opacity, transform;
+    }
+
+    .ec-results-section.is-visible .ec-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ec-results-section.is-visible .ec-card:nth-child(1) {
+      transition-delay: 0.42s, 0.42s, 0s;
+    }
+    .ec-results-section.is-visible .ec-card:nth-child(2) {
+      transition-delay: 0.54s, 0.54s, 0s;
+    }
+    .ec-results-section.is-visible .ec-card:nth-child(3) {
+      transition-delay: 0.66s, 0.66s, 0s;
+    }
+
+    /* Remove entrance delay on hover so hover feels instant */
+    .ec-results-section.is-visible .ec-card:hover {
+      transition-delay: 0s, 0s, 0s;
+      transform: translateY(-6px);
+      box-shadow: 0 22px 48px rgba(11, 41, 29, 0.22);
+    }
+
+    /* Card Backgrounds */
+    .ec-card--solutions {
+      background: radial-gradient(circle at 85% 12%, rgb(30, 118, 76) 0%, rgb(11, 41, 29) 100%);
+    }
+
+    .ec-card--production {
+      background: linear-gradient(145deg, rgb(28, 134, 82) 0%, rgb(104, 184, 72) 100%);
+    }
+
+    .ec-card--innovations {
+      background: radial-gradient(circle at 85% 12%, rgb(24, 92, 68) 0%, rgb(7, 26, 20) 100%);
+    }
+
+    /* Top content */
+    .ec-card-top {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ec-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .ec-card-title {
+      font-family: var(--ec-font);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .ec-card-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      opacity: 0.92;
+    }
+
+    .ec-card-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ec-card-desc {
+      font-family: var(--ec-font);
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0 0 24px;
+    }
+
+    /* Stats */
+    .ec-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 28px;
+    }
+
+    .ec-stat-value {
+      font-family: var(--ec-font);
+      font-weight: 600;
+      font-size: 19px;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+    }
+
+    .ec-stat-label {
+      font-family: var(--ec-font);
+      font-weight: 300;
+      font-size: 12px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0;
+    }
+
+    /* Photo with Paper Layers stack */
+    .ec-photo-stack {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .ec-paper {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 4px;
+      bottom: 8px;
+      border-radius: 14px;
+      background-color: rgba(255, 255, 255, 0.22);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .ec-paper--back {
+      transform: translateY(-10px) scale(0.92) rotate(-2.2deg);
+      opacity: 0.55;
+    }
+
+    .ec-paper--mid {
+      transform: translateY(-5px) scale(0.96) rotate(1.6deg);
+      opacity: 0.8;
+    }
+
+    .ec-card:hover .ec-paper--back {
+      transform: translateY(-15px) scale(0.94) rotate(-3.8deg);
+      opacity: 0.72;
+    }
+
+    .ec-card:hover .ec-paper--mid {
+      transform: translateY(-8px) scale(0.975) rotate(2.8deg);
+      opacity: 0.92;
+    }
+
+    .ec-photo-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: rgba(7, 26, 20, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .ec-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ec-card:hover .ec-photo-frame img {
+      transform: scale(1.06);
+    }
+
+    /* CTA Pill Button */
+    .ec-cta-wrap {
+      margin-top: 48px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s,
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s;
+    }
+
+    .ec-results-section.is-visible .ec-cta-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ec-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      color: var(--ec-accent);
+      border: 1.5px solid rgba(21, 59, 46, 0.22);
+      font-family: var(--ec-font);
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(21, 59, 46, 0.06);
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ec-cta-btn:hover {
+      border-color: var(--ec-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(21, 59, 46, 0.12);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) and (min-width: 641px) {
+      .ec-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ec-results-section {
+        padding: 72px 20px 88px;
+      }
+
+      .ec-cards {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .ec-card {
+        min-height: 460px;
+        padding: 26px 22px 22px;
+      }
+
+      .ec-divider {
+        margin: 30px auto 38px;
+      }
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      .ec-headline .ec-word,
+      .ec-lead,
+      .ec-divider,
+      .ec-card,
+      .ec-cta-wrap,
+      .ec-paper,
+      .ec-photo-frame img,
+      .ec-cta-btn {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       Scoped Styles: FAQ Section (.ec-faq-section)
+       Isolated with .ec-faq- prefix so it never affects existing website sections.
+       ========================================================================== */
+    .ec-news-section {
+      font-family: var(--font-ui);
+      background-color: #FFFFFF;
+      padding: 64px 20px;
+      color: #0D261C;
+      box-sizing: border-box;
+    }
+
+    .ec-news-section *,
+    .ec-news-section *::before,
+    .ec-news-section *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-news-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .ec-news-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .ec-news-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1D7650;
+      margin: 0 0 8px;
+    }
+
+    .ec-news-title {
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #092117;
+      margin: 0;
+    }
+
+    .ec-news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .ec-news-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ec-news-card:hover {
+      transform: translateY(-4px);
+      border-color: #C2D1C9;
+      box-shadow: 0 10px 24px rgba(9, 33, 23, 0.08);
+    }
+
+    .ec-news-thumb {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0D2D1E 0%, #154A33 100%);
+    }
+
+    .ec-news-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .ec-news-card:hover .ec-news-thumb img {
+      transform: scale(1.04);
+    }
+
+    .ec-news-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 33, 23, 0.72) 0%, rgba(9, 33, 23, 0.08) 60%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 12px 14px;
+      text-align: right;
+    }
+
+    .ec-news-thumb-caption {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #FFFFFF;
+      max-width: 70%;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .ec-news-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #FFFFFF;
+      color: #153B2E;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+
+    .ec-news-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .ec-news-date {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin: 0 0 8px;
+    }
+
+    .ec-news-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0F231A;
+      margin: 0 0 8px;
+    }
+
+    .ec-news-excerpt {
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #5A6B63;
+      margin: 0 0 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .ec-news-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background-color: #0B251B;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, gap 0.2s ease;
+    }
+
+    .ec-news-more:hover {
+      background-color: #1D7650;
+      gap: 9px;
+    }
+
+    @media (max-width: 920px) {
+      .ec-news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ec-news-section {
+        padding: 48px 16px;
+      }
+      .ec-news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ec-faq-section {
+      position: relative;
+      z-index: 4;
+      background-color: #F8FAF9;
+      color: #0D261C;
+      font-family: var(--font-ui);
+      padding: 72px 24px;
+      box-sizing: border-box;
+    }
+
+    .ec-faq-section *,
+    .ec-faq-section *::before,
+    .ec-faq-section *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-faq-container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .ec-faq-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .ec-faq-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1D7650;
+      margin-bottom: 12px;
+    }
+
+    .ec-faq-title {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #092117;
+      margin: 0;
+    }
+
+    .ec-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ec-faq-item {
+      background-color: #FFFFFF;
+      border: 1px solid #E3E8E5;
+      border-radius: 22px;
+      box-shadow: 0 4px 16px rgba(13, 38, 28, 0.04);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .ec-faq-item:hover {
+      border-color: #C2D1C9;
+    }
+
+    .ec-faq-item.is-open {
+      border-color: #1D7650;
+      box-shadow: 0 12px 30px rgba(21, 59, 46, 0.1);
+    }
+
+    .ec-faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 26px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: #0D261C;
+    }
+
+    .ec-faq-trigger:focus-visible {
+      outline: 2px solid #1D7650;
+      outline-offset: -2px;
+      border-radius: 22px;
+    }
+
+    .ec-faq-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #517A68;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      min-width: 24px;
+    }
+
+    .ec-faq-question {
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #092117;
+    }
+
+    .ec-faq-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #153B2E;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+
+    .ec-faq-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ec-faq-item.is-open .ec-faq-icon {
+      transform: rotate(180deg);
+      color: #1D7650;
+    }
+
+    .ec-faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ec-faq-answer {
+      padding: 0 26px 24px 68px;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #153B2E;
+      opacity: 0.88;
+      margin: 0;
+    }
+
+    .ec-faq-footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #153B2E;
+    }
+
+    .ec-faq-footer a {
+      color: #1D7650;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(29, 118, 80, 0.35);
+      padding-bottom: 1px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ec-faq-footer a:hover {
+      color: #0D261C;
+      border-color: #0D261C;
+    }
+
+    @media (max-width: 640px) {
+      .ec-faq-section {
+        padding: 52px 18px;
+      }
+
+      .ec-faq-header {
+        margin-bottom: 32px;
+      }
+
+      .ec-faq-trigger {
+        padding: 18px 20px;
+        gap: 12px;
+      }
+
+      .ec-faq-question {
+        font-size: 14.5px;
+      }
+
+      .ec-faq-answer {
+        padding: 0 20px 20px 56px;
+        font-size: 13.5px;
+      }
+    }
+
+    /* ==========================================================================
+       Scoped Styles: Footer (.ec-footer)
+       Isolated with .ec-footer prefix so it never affects existing website sections.
+       ========================================================================== */
+    .ec-footer {
+      font-family: var(--font-ui);
+      background: linear-gradient(110deg, #071A12 0%, #092117 65%, #0D2D1E 100%);
+      color: #E8EFEA;
+      padding: 64px 24px 36px;
+      box-sizing: border-box;
+    }
+
+    .ec-footer *,
+    .ec-footer *::before,
+    .ec-footer *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-footer-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .ec-footer-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 0.85fr 1.35fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .ec-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      margin-bottom: 18px;
+    }
+
+    .ec-footer-logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .ec-footer-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #C2CFC7;
+      margin: 0 0 22px;
+      max-width: 310px;
+    }
+
+    .ec-footer-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8FC7A9;
+      margin: 0;
+    }
+
+    .ec-footer-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8FC7A9;
+      margin: 4px 0 20px;
+    }
+
+    .ec-footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .ec-footer-link {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #E2EBE5;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .ec-footer-link:hover {
+      color: #B8E65A;
+    }
+
+    .ec-footer-note {
+      font-size: 13.5px;
+      font-style: italic;
+      color: #93A89C;
+      margin-top: 2px;
+    }
+
+    .ec-footer-address {
+      font-size: 14px;
+      line-height: 1.68;
+      color: #D9E4DD;
+      margin: 0 0 20px;
+      font-style: normal;
+    }
+
+    .ec-footer-contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ec-footer-contact-links a {
+      font-size: 14px;
+      color: #E2EBE5;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      word-break: break-word;
+    }
+
+    .ec-footer-contact-links a:hover {
+      color: #B8E65A;
+    }
+
+    .ec-footer-divider {
+      border: none;
+      border-top: 1px solid rgba(194, 207, 199, 0.16);
+      margin: 54px 0 24px;
+    }
+
+    .ec-footer-bottom {
+      text-align: center;
+      font-size: 12.5px;
+      color: #95A99D;
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .ec-footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 38px 32px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ec-footer {
+        padding: 48px 20px 28px;
+      }
+      .ec-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .ec-footer-divider {
+        margin: 40px 0 20px;
+      }
+    }
+
+    /* ==========================================================================
+       Scoped Styles: Enercyle by Number (.ec-num-section)
+       Isolated with .ec-num- prefix so it never affects existing website sections.
+       ========================================================================== */
+    .ec-num-section {
+      font-family: var(--font-ui);
+      background: transparent;
+      color: #0D261C;
+      padding: 28px 20px 32px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .ec-num-section *,
+    .ec-num-section *::before,
+    .ec-num-section *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-num-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .ec-num-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6B6B6B;
+      margin: 0 0 18px;
+    }
+
+    .ec-num-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ec-num-item {
+      background: transparent;
+      border: none;
+      padding: 10px 8px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ec-num-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ec-num-value {
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #092117;
+      margin: 0 0 4px;
+      white-space: nowrap;
+    }
+
+    .ec-num-accent {
+      color: #1D7650;
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .ec-num-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #5C6360;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .ec-num-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px 10px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ec-num-section {
+        padding: 24px 16px;
+      }
+      .ec-num-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ec-num-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       Scoped Styles: Floating Navbar (.ec-nav-wrapper)
+       Isolated with .ec-nav- prefix so it never affects existing website sections.
+       ========================================================================== */
+    .ec-nav-wrapper {
+      font-family: var(--font-ui);
+      position: sticky;
+      top: 16px;
+      z-index: 9999;
+      padding: 0 20px;
+      width: 100%;
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+
+    .ec-nav-wrapper *,
+    .ec-nav-wrapper *::before,
+    .ec-nav-wrapper *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-nav-bar {
+      pointer-events: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(29, 118, 80, 0.14);
+      border-radius: 999px;
+      padding: 8px 10px 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 10px 30px rgba(9, 33, 23, 0.12);
+    }
+
+    .ec-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0F3D29;
+      flex-shrink: 0;
+    }
+
+    .ec-nav-logo-img {
+      height: 32px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .ec-nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ec-nav-item {
+      position: relative;
+    }
+
+    .ec-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F3D29;
+      text-decoration: none;
+      padding: 8px 4px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ec-nav-link:hover {
+      color: #1D7650;
+    }
+
+    .ec-nav-chevron {
+      width: 14px;
+      height: 14px;
+      color: #1D7650;
+      transition: transform 0.25s ease;
+    }
+
+    .ec-nav-item:hover .ec-nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .ec-nav-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: #FFFFFF;
+      border: 1px solid rgba(29, 118, 80, 0.14);
+      border-radius: 16px;
+      padding: 8px;
+      min-width: 210px;
+      box-shadow: 0 12px 28px rgba(9, 33, 23, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .ec-nav-item:hover .ec-nav-dropdown,
+    .ec-nav-item:focus-within .ec-nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .ec-nav-dropdown a {
+      display: block;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #0F3D29;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ec-nav-dropdown a:hover {
+      background-color: #EDF6F1;
+      color: #1D7650;
+    }
+
+    .ec-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .ec-nav-login {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F3D29;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ec-nav-login:hover {
+      color: #1D7650;
+    }
+
+    .ec-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #0F3D29;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ec-nav-cta:hover {
+      background-color: #1D7650;
+      transform: translateY(-1px);
+    }
+
+    .ec-nav-cta svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.2s ease;
+    }
+
+    .ec-nav-cta:hover svg {
+      transform: translateX(3px);
+    }
+
+    .ec-nav-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #0F3D29;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .ec-nav-mobile {
+      display: none;
+      pointer-events: auto;
+      max-width: 1120px;
+      margin: 10px auto 0;
+      background: #FFFFFF;
+      border: 1px solid rgba(29, 118, 80, 0.14);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(9, 33, 23, 0.14);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ec-nav-mobile.is-open {
+      display: flex;
+    }
+
+    .ec-nav-mobile a {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0F3D29;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ec-nav-mobile a:hover {
+      background-color: #EDF6F1;
+      color: #1D7650;
+    }
+
+    .ec-nav-mobile .ec-nav-cta {
+      margin-top: 8px;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 880px) {
+      .ec-nav-menu,
+      .ec-nav-actions {
+        display: none;
+      }
+      .ec-nav-bar {
+        padding: 8px 14px 8px 20px;
+      }
+      .ec-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* ==========================================================================
+       Scoped Styles: Kalkulator Co-Firing & B2B ROI (.ec-calc-section)
+       Isolated with .ec-calc- prefix so it never affects existing website sections.
+       ========================================================================== */
+    .ec-calc-section {
+      font-family: var(--font-ui);
+      background-color: #F8FAF9;
+      color: #0D261C;
+      padding: 72px 24px;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 4;
+    }
+
+    .ec-calc-section *,
+    .ec-calc-section *::before,
+    .ec-calc-section *::after {
+      box-sizing: border-box;
+    }
+
+    .ec-calc-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .ec-calc-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .ec-calc-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1D7650;
+      margin-bottom: 10px;
+    }
+
+    .ec-calc-title {
+      font-family: var(--font-ui);
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #092117;
+      margin: 0 0 12px;
+    }
+
+    .ec-calc-subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #3D5549;
+      margin: 0;
+    }
+
+    .ec-calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .ec-calc-card {
+      background: #FFFFFF;
+      border: 1px solid #E3E8E5;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 8px 26px rgba(9, 33, 23, 0.05);
+    }
+
+    .ec-calc-block {
+      margin-bottom: 24px;
+    }
+
+    .ec-calc-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .ec-calc-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #153B2E;
+      margin: 0 0 12px;
+    }
+
+    .ec-calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ec-calc-preset-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #C2D1C9;
+      background: #FFFFFF;
+      color: #153B2E;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ec-calc-preset-btn:hover {
+      border-color: #1D7650;
+      color: #1D7650;
+    }
+
+    .ec-calc-preset-btn.is-active {
+      background: #092117;
+      border-color: #092117;
+      color: #FFFFFF;
+    }
+
+    .ec-calc-field {
+      margin-bottom: 14px;
+    }
+
+    .ec-calc-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .ec-calc-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #153B2E;
+      margin-bottom: 6px;
+    }
+
+    .ec-calc-label span.ec-calc-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1D7650;
+      background: #EDF6F1;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .ec-calc-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #092117;
+      background: #F8FAF9;
+      border: 1px solid #D3DDD7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ec-calc-input:focus {
+      border-color: #1D7650;
+      background: #FFFFFF;
+    }
+
+    .ec-calc-range {
+      width: 100%;
+      accent-color: #1D7650;
+      cursor: pointer;
+    }
+
+    .ec-calc-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    /* Results Card */
+    .ec-calc-results {
+      background: linear-gradient(155deg, #071A12 0%, #0D2D1E 65%, #154A33 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 16px 38px rgba(9, 33, 23, 0.16);
+      position: sticky;
+      top: 96px;
+    }
+
+    .ec-calc-res-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8FC7A9;
+      margin: 0 0 8px;
+    }
+
+    .ec-calc-res-main {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+    }
+
+    .ec-calc-res-sub {
+      font-size: 13px;
+      color: #C2CFC7;
+      margin: 0 0 22px;
+    }
+
+    .ec-calc-res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .ec-calc-res-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .ec-calc-res-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #A9C7B7;
+      margin: 0 0 6px;
+    }
+
+    .ec-calc-res-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .ec-calc-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: #B8E65A;
+      color: #071A12;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ec-calc-wa-btn:hover {
+      background: #c8f073;
+      transform: translateY(-2px);
+    }
+
+    .ec-calc-note {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #9EB5A8;
+      margin: 14px 0 0;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .ec-calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .ec-calc-results {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .ec-calc-section {
+        padding: 52px 16px;
+      }
+      .ec-calc-card,
+      .ec-calc-results {
+        padding: 20px;
+      }
+      .ec-calc-two-col,
+      .ec-calc-res-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navbar (Header Sticky) -->
+  <header class="ec-nav-wrapper" aria-label="Primary Navigation">
+    <nav class="ec-nav-bar">
+      <a href="#home" class="ec-nav-brand">
+        <img
+          src="https://drive.google.com/thumbnail?id=1pB2MGx-ZD0twwr9_Vu5RSHHsu8sFODgX&sz=w600"
+          alt="Enercyle Logo"
+          class="ec-nav-logo-img"
+        >
+      </a>
+
+      <ul class="ec-nav-menu">
+        <li class="ec-nav-item">
+          <a href="#about" class="ec-nav-link">About Us</a>
+        </li>
+        <li class="ec-nav-item">
+          <a href="#products" class="ec-nav-link">
+            Product &amp; Services
+            <svg class="ec-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+          <div class="ec-nav-dropdown">
+            <a href="#products">Enercyle Solutions</a>
+            <a href="#products">Enercyle Production</a>
+            <a href="#products">Enercyle Innovations</a>
+          </div>
+        </li>
+        <li class="ec-nav-item">
+          <a href="#news" class="ec-nav-link">News</a>
+        </li>
+      </ul>
+
+      <div class="ec-nav-actions">
+        <a href="#login" class="ec-nav-login">Login</a>
+        <a href="#contact" class="ec-nav-cta">
+          Contact Us
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <button class="ec-nav-toggle" id="ecNavToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="ec-nav-mobile" id="ecNavMobile">
+      <a href="#about">About Us</a>
+      <a href="#products">Product &amp; Services</a>
+      <a href="#news">News</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="ec-nav-cta">
+        Contact Us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="track" id="home">
+    <div class="scene" id="track">
+      <video
+        id="hero-video"
+        muted
+        playsinline
+        preload="auto"
+        poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/5e018553-cb8a-420a-819f-fcdfa08e5df0.jpg"
+      ></video>
+    </div>
+
+    <div class="content" id="content">
+      <!-- Intro -->
+      <header class="intro">
+        <span class="eyebrow">WHY US</span>
+        <h1 class="headline">
+          <span>FROM</span>
+          <span>ENEMY</span>
+          <span>TO</span>
+          <span>ENERGY</span>
+        </h1>
+      </header>
+
+      <!-- Row 1, Left: High-Calorie Biopellet -->
+      <article class="feature feature--left feature--r1-left">
+        <div class="feature-icon" aria-hidden="true">
+          <!-- Flame / high-calorie energy icon -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.5 5C18.5 5 26 12.2 26 19.5C26 24.7 22.4 29 18 29C13.6 29 10 24.7 10 19.5C10 16.5 11.4 13.7 13.2 11.8C13.1 14.1 14.3 15.6 15.5 16.2C15 12.2 16.7 8 18.5 5Z" fill="#F9F9F9"/>
+            <path d="M18 25C16.1 25 14.8 23.4 14.8 21.5C14.8 19.5 16.6 17.5 18 16C19.4 17.5 21.2 19.5 21.2 21.5C21.2 23.4 19.9 25 18 25Z" fill="#0a0b0c" fill-opacity="0.28"/>
+          </svg>
+        </div>
+        <h2 class="feature-title">
+          <span class="line">High-Calorie</span>
+          <span class="line">Biopellet</span>
+        </h2>
+        <p class="feature-body">
+          <span class="line">Dense, clean-burning biopellet engineered</span>
+          <span class="line">to deliver high calorific value comparable</span>
+          <span class="line">to Grade B coal.</span>
+        </p>
+      </article>
+
+      <!-- Row 1, Right: Drop-in Replacement -->
+      <article class="feature feature--right feature--r1-right">
+        <div class="feature-icon" aria-hidden="true">
+          <!-- Swap / direct replacement arrows -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 13H27M27 13L22.5 8.5M27 13L22.5 17.5" stroke="#F9F9F9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 23H9M9 23L13.5 18.5M9 23L13.5 27.5" stroke="#F9F9F9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="feature-title">
+          <span class="line">Drop-in</span>
+          <span class="line">Replacement</span>
+        </h2>
+        <p class="feature-body">
+          <span class="line">Seamlessly integrates into existing</span>
+          <span class="line">industrial boilers and kilns without</span>
+          <span class="line">costly equipment modifications.</span>
+        </p>
+      </article>
+
+      <!-- Row 2, Left: Double Waste Valorisation -->
+      <article class="feature feature--left feature--r2-left">
+        <div class="feature-icon" aria-hidden="true">
+          <!-- Layered valorisation / leaf-and-spark icon -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="20" width="12" height="10" rx="2" fill="#F9F9F9"/>
+            <rect x="18" y="8" width="12" height="10" rx="2" fill="#F9F9F9" fill-opacity="0.9"/>
+            <path d="M12 16V12H16M24 22V26H20" stroke="#F9F9F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="feature-title">
+          <span class="line">Double Waste</span>
+          <span class="line">Valorisation</span>
+        </h2>
+        <p class="feature-body">
+          <span class="line">Turning agro-industrial residues into both</span>
+          <span class="line">renewable biocoal energy and antioxidant</span>
+          <span class="line">salak seed coffee.</span>
+        </p>
+      </article>
+
+      <!-- Row 2, Right: Circular Economy Principle -->
+      <article class="feature feature--right feature--r2-right" id="last-block">
+        <div class="feature-icon" aria-hidden="true">
+          <!-- Circular loop icon -->
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M27.5 14A10.5 10.5 0 0 0 9.6 11.2" stroke="#F9F9F9" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M27.5 9V14.5H22" stroke="#F9F9F9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.5 22A10.5 10.5 0 0 0 26.4 24.8" stroke="#F9F9F9" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M8.5 27V21.5H14" stroke="#F9F9F9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="feature-title">
+          <span class="line">Circular Economy</span>
+          <span class="line">Principle</span>
+        </h2>
+        <p class="feature-body">
+          <span class="line">Designing waste out of the supply chain</span>
+          <span class="line">so every agricultural byproduct creates</span>
+          <span class="line">lasting environmental value.</span>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <!-- After the clouds: Mission, About Us & Partner Marquee -->
+  <section class="trust" id="trust">
+    <div class="trust-inner">
+      <div class="trust-header">
+        <h2 class="trust-title">
+          <span>BUILDING A</span>
+          <span>BETTER EARTH</span>
+          <span>THROUGH</span>
+          <span class="muted">CIRCULAR ENERGY</span>
+        </h2>
+        <p class="trust-note">
+          We transform agricultural residues into value-added products, including high-calorie biocoal comparable to Grade B coal and Coffriendly, a high-antioxidant coffee crafted from salak seeds.
+        </p>
+      </div>
+
+      <!-- About Us Section -->
+      <div class="about-grid" id="about">
+        <div class="about-media">
+          <img
+            src="https://drive.google.com/thumbnail?id=1oi78M1Hr1O1lyFo_44EY9YeO_cKsF88h&sz=w1000"
+            alt="Enercyle agricultural waste transformation"
+            onerror="this.src='https://placehold.co/800x600/2a2d2e/f7f5ef?text=Enercyle'"
+          />
+        </div>
+        <div class="about-content">
+          <h3 class="about-title reveal-up">ABOUT US</h3>
+          <p class="about-text reveal-up reveal-delay">
+            Enercyle is a climate-tech startup transforming agricultural and agro-industrial waste into valuable, sustainable products through circular economy innovation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Partner / Logo Marquee Section -->
+      <div class="marquee-section">
+        <div class="marquee-label">Partners &amp; Ecosystem</div>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1yAWIdq8lBvB9T8MeP5n7bOOVj5NKy1f-&sz=w400" alt="Founders Arena" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1mfigJz5z-TFMLkqEjQTzQsbg1qQfIUFY&sz=w400" alt="Partner 2" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1YRl0LUQA2J-5SXoD-3ZE8a44DbNT0GqR&sz=w400" alt="IATC" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1QWw7vjor1JsJ9SbmlchrCClfZs4TGXGb&sz=w400" alt="SRE UNAND" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1YWXIn19mxmg6XzM1R8oxm04jeoDWvVQ_&sz=w400" alt="Pertamuda" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1lyZToDVf_dndx98aR3qXT3UpHxi-lghX&sz=w400" alt="Partner 6" loading="lazy"></div>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1yAWIdq8lBvB9T8MeP5n7bOOVj5NKy1f-&sz=w400" alt="Founders Arena" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1mfigJz5z-TFMLkqEjQTzQsbg1qQfIUFY&sz=w400" alt="Partner 2" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1YRl0LUQA2J-5SXoD-3ZE8a44DbNT0GqR&sz=w400" alt="IATC" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1QWw7vjor1JsJ9SbmlchrCClfZs4TGXGb&sz=w400" alt="SRE UNAND" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1YWXIn19mxmg6XzM1R8oxm04jeoDWvVQ_&sz=w400" alt="Pertamuda" loading="lazy"></div>
+              <div class="partner-logo"><img src="https://drive.google.com/thumbnail?id=1lyZToDVf_dndx98aR3qXT3UpHxi-lghX&sz=w400" alt="Partner 6" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Scoped Section: Enercyle by Number -->
+  <section class="ec-num-section" id="numbers" aria-label="Enercyle by Number">
+    <div class="ec-num-container">
+      <p class="ec-num-eyebrow">Enercyle by Number</p>
+
+      <div class="ec-num-row">
+        <div class="ec-num-item" style="transition-delay: 0ms;">
+          <div class="ec-num-value">
+            <span class="ec-num-accent">IDR </span><span class="ec-count" data-target="3" data-suffix="M+">0</span>
+          </div>
+          <p class="ec-num-label">Grant Funding</p>
+        </div>
+
+        <div class="ec-num-item" style="transition-delay: 70ms;">
+          <div class="ec-num-value">
+            <span class="ec-count" data-target="3" data-suffix="+">0</span>
+          </div>
+          <p class="ec-num-label">Competitions Won</p>
+        </div>
+
+        <div class="ec-num-item" style="transition-delay: 140ms;">
+          <div class="ec-num-value">
+            <span class="ec-count" data-target="50" data-suffix="+">0</span>
+          </div>
+          <p class="ec-num-label">Students Educated</p>
+        </div>
+
+        <div class="ec-num-item" style="transition-delay: 210ms;">
+          <div class="ec-num-value">
+            <span class="ec-num-accent">TRL </span><span class="ec-count" data-target="3" data-suffix="">0</span>
+          </div>
+          <p class="ec-num-label">Tech Readiness</p>
+        </div>
+
+        <div class="ec-num-item" style="transition-delay: 280ms;">
+          <div class="ec-num-value">
+            <span class="ec-count" data-target="5000" data-format="comma" data-suffix="+">0</span>
+          </div>
+          <p class="ec-num-label">kcal/kg Calorie</p>
+        </div>
+
+        <div class="ec-num-item" style="transition-delay: 350ms;">
+          <div class="ec-num-value">
+            <span class="ec-count" data-target="2" data-suffix="+ kg">0</span>
+          </div>
+          <p class="ec-num-label">Waste Processed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Scoped Section: Product & Services -->
+  <section class="ec-results-section" id="products" aria-labelledby="ec-products-title">
+    <div class="ec-results-inner">
+      <div class="ec-header">
+        <h2 class="ec-headline" id="ec-products-title">
+          <span class="ec-word">Product</span>
+          <span class="ec-word">and</span>
+          <span class="ec-word">services</span>
+          <span class="ec-word">for</span>
+          <span class="ec-word">circular</span>
+          <span class="ec-word">economy</span>
+        </h2>
+        <p class="ec-lead">
+          Our products and solutions work together to drive innovation, create sustainable impact, and build a better world.
+        </p>
+      </div>
+
+      <div class="ec-divider" aria-hidden="true"></div>
+
+      <div class="ec-cards">
+        <!-- Card 1: Enercyle Solutions -->
+        <article class="ec-card ec-card--solutions">
+          <div class="ec-card-top">
+            <div class="ec-card-head">
+              <h3 class="ec-card-title">Enercyle<br>Solutions</h3>
+              <div class="ec-card-icon" aria-hidden="true">
+                <!-- Thin white line node / energy sun icon -->
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="18" cy="18" r="6" stroke="#FFFFFF" stroke-width="1.6"/>
+                  <path d="M18 4V8.5M18 27.5V32M4 18H8.5M27.5 18H32M8.1 8.1L11.3 11.3M24.7 24.7L27.9 27.9M27.9 8.1L24.7 11.3M11.3 24.7L8.1 27.9" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <p class="ec-card-desc">
+              Business consulting, energy transition, feasibility studies, and sustainable industrial solutions.
+            </p>
+            <div class="ec-stats">
+              <div>
+                <p class="ec-stat-value">End-to-End</p>
+                <p class="ec-stat-label">feasibility &amp; energy transition strategy</p>
+              </div>
+              <div>
+                <p class="ec-stat-value">B2B</p>
+                <p class="ec-stat-label">tailored industrial decarbonization</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ec-photo-stack">
+            <div class="ec-paper ec-paper--back" aria-hidden="true"></div>
+            <div class="ec-paper ec-paper--mid" aria-hidden="true"></div>
+            <div class="ec-photo-frame">
+              <img
+                src="https://drive.google.com/thumbnail?id=10UejiQwUhOnQ9BdKnrkAmqYF9h0I6vct&sz=w1000"
+                alt="Enercyle Solutions"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x500/153B2E/FDFDFD?text=Enercyle+Solutions'"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Enercyle Production -->
+        <article class="ec-card ec-card--production">
+          <div class="ec-card-top">
+            <div class="ec-card-head">
+              <h3 class="ec-card-title">Enercyle<br>Production</h3>
+              <div class="ec-card-icon" aria-hidden="true">
+                <!-- Thin white line recycle / circular loop icon -->
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M27.5 14A10.5 10.5 0 0 0 9.6 11.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M27.5 9V14.5H22" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8.5 22A10.5 10.5 0 0 0 26.4 24.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M8.5 27V21.5H14" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <p class="ec-card-desc">
+              Transforming agricultural and agro-industrial waste into biocoal, Coffriendly, and value-added products.
+            </p>
+            <div class="ec-stats">
+              <div>
+                <p class="ec-stat-value">5,566</p>
+                <p class="ec-stat-label">kcal/kg high-calorie biocoal output</p>
+              </div>
+              <div>
+                <p class="ec-stat-value">2 Products</p>
+                <p class="ec-stat-label">biocoal &amp; Coffriendly salak seed coffee</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ec-photo-stack">
+            <div class="ec-paper ec-paper--back" aria-hidden="true"></div>
+            <div class="ec-paper ec-paper--mid" aria-hidden="true"></div>
+            <div class="ec-photo-frame">
+              <img
+                src="https://drive.google.com/thumbnail?id=1iz-xjWN3PEcdpIY1oQKexyK1vInCTclY&sz=w1000"
+                alt="Enercyle Production"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x500/1C8652/FDFDFD?text=Enercyle+Production'"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Enercyle Innovations -->
+        <article class="ec-card ec-card--innovations">
+          <div class="ec-card-top">
+            <div class="ec-card-head">
+              <h3 class="ec-card-title">Enercyle<br>Innovations</h3>
+              <div class="ec-card-icon" aria-hidden="true">
+                <!-- Thin white line lab flask icon -->
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 6H22M15.5 6V14.2L8.8 25.4C7.9 26.9 9 29 10.8 29H25.2C27 29 28.1 26.9 27.2 25.4L20.5 14.2V6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11.6 22H24.4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <p class="ec-card-desc">
+              Research, technology development, prototype engineering, and intellectual property commercialization.
+            </p>
+            <div class="ec-stats">
+              <div>
+                <p class="ec-stat-value">TRL 3→7</p>
+                <p class="ec-stat-label">pilot roadmap &amp; R&amp;D scaling</p>
+              </div>
+              <div>
+                <p class="ec-stat-value">IP-Backed</p>
+                <p class="ec-stat-label">prototype &amp; patent engineering</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ec-photo-stack">
+            <div class="ec-paper ec-paper--back" aria-hidden="true"></div>
+            <div class="ec-paper ec-paper--mid" aria-hidden="true"></div>
+            <div class="ec-photo-frame">
+              <img
+                src="https://drive.google.com/thumbnail?id=1V5zb5Wa6yLh1u_REIL3YveEvho_AKK_O&sz=w1000"
+                alt="Enercyle Innovations"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x500/185C44/FDFDFD?text=Enercyle+Innovations'"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ec-cta-wrap">
+        <a href="#contact" class="ec-cta-btn">Explore our solutions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Scoped Section: News & Updates -->
+  <section class="ec-news-section" id="news" aria-label="Enercyle News">
+    <div class="ec-news-container">
+      <div class="ec-news-header">
+        <p class="ec-news-eyebrow">News &amp; Milestones</p>
+        <h2 class="ec-news-title">Latest Updates</h2>
+      </div>
+
+      <div class="ec-news-grid">
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">NEW POST</span>
+            <img src="https://drive.google.com/thumbnail?id=1Ft2g3CydGkiZndgPWRXN4VSgC6hBsto3&sz=w800" alt="Pertamuda 2026" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">Top 15 Pertamuda 2026</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2026</p>
+            <h3 class="ec-news-card-title">Enercyle Reaches Top 60 &amp; Top 15 Energy Future Pertamuda 2026</h3>
+            <p class="ec-news-excerpt">Enercyle advanced to the Top 60 of Pertamuda Seed &amp; Scale 2026 and reached the Top 15 in the Energy Future category.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">NEW POST</span>
+            <img src="https://drive.google.com/thumbnail?id=18JksahnCoGzGtlJ71x2FGL9xqrOLKdXX&sz=w800" alt="MAJU:ON Hackathon" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">Top 15 MAJU:ON Hackathon</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2026–2027</p>
+            <h3 class="ec-news-card-title">Top 15 MAJU:ON University Hackathon — Energy &amp; Climate</h3>
+            <p class="ec-news-excerpt">Enercyle reaches Top 15 at the 2026–2027 MAJU:ON University Hackathon in the Energy &amp; Climate Track.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">ACHIEVEMENT</span>
+            <img src="https://drive.google.com/thumbnail?id=13yThQUwbF6V74WFZ9I96xXdH9y1a4A46&sz=w800" alt="IATC 2024 Bronze Medal" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">Bronze Medal IATC 2024</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">October 21, 2024</p>
+            <h3 class="ec-news-card-title">COFFRIENDLY TEAM Wins Bronze Medal at IATC 2024</h3>
+            <p class="ec-news-excerpt">An international innovation competition hosted by FTIP UNPAD &amp; FTP UNAND, showcasing low-caffeine, high-antioxidant salak seed coffee.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">AWARD</span>
+            <img src="https://drive.google.com/thumbnail?id=1MOmDztAaEPdhYUBW8BEpcZUFWaoPudHK&sz=w800" alt="Preneur Feast 2025" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">1st Place Preneur Feast</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2025</p>
+            <h3 class="ec-news-card-title">Enercyle Wins 1st Place at Preneur Feast 2025</h3>
+            <p class="ec-news-excerpt">Secured 1st Place at Preneur Feast 2025, organized by HIPMI PT UIN Imam Bonjol.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">AWARD</span>
+            <img src="https://drive.google.com/thumbnail?id=16oWMTzFXwTb44tGfRgAoSBsOFv7Vo6fS&sz=w800" alt="Gebyar Manajemen UPI YPTK" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">1st Place UPI YPTK BPC</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2025</p>
+            <h3 class="ec-news-card-title">1st Place at Gebyar Manajemen UPI YPTK BPC</h3>
+            <p class="ec-news-excerpt">Enercyle wins 1st Place at the Gebyar Manajemen UPI YPTK Business Plan Competition for its circular economy solution.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">R&amp;D</span>
+            <img src="https://drive.google.com/thumbnail?id=16cwyL4ni5ymfzBUqTKiILJ_mJ4CHRlfL&sz=w800" alt="TRL 3 Achieved" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">Enercyle Achieves TRL 3</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2026</p>
+            <h3 class="ec-news-card-title">Enercyle Achieves Technology Readiness Level 3 (TRL 3)</h3>
+            <p class="ec-news-excerpt">Lab-validated high-calorie biocoal (5,556–5,566 kcal/kg) made from agricultural residues and used cooking oil.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">OUTREACH</span>
+            <img src="https://drive.google.com/thumbnail?id=18XTsqTCkNAuCWCAKD-l5y1Ukx8RFWGit&sz=w800" alt="SMA 14 Padang" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">SMA 14 Padang Visit</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2026</p>
+            <h3 class="ec-news-card-title">Enercyle Engages with Students at SMA 14 Padang</h3>
+            <p class="ec-news-excerpt">Educating students at SMA 14 Padang on circular economy principles, clean energy, and agro-industrial innovation.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">AWARD</span>
+            <img src="https://drive.google.com/thumbnail?id=1TpFaFzWJnG_lq4RHHc6xdn2bbXKnbGH2&sz=w800" alt="BPC Dies Natalis PNP 2024" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">1st Place PNP 2024</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2024</p>
+            <h3 class="ec-news-card-title">COFFRIENDLY TEAM Wins 1st Place at BPC Dies Natalis PNP 2024</h3>
+            <p class="ec-news-excerpt">Won 1st Place at the Dies Natalis Politeknik Negeri Padang 2024 Business Plan Competition with its salak seed coffee product.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+
+        <article class="ec-news-card">
+          <div class="ec-news-thumb">
+            <span class="ec-news-badge">AWARD</span>
+            <img src="https://drive.google.com/thumbnail?id=1N9eMptDJA7kbAlGzY8pYN-0Z5S1wPWDh&sz=w800" alt="Preneur Fest UIN IB 2024" loading="lazy">
+            <div class="ec-news-thumb-overlay">
+              <span class="ec-news-thumb-caption">3rd Place UIN IB 2024</span>
+            </div>
+          </div>
+          <div class="ec-news-body">
+            <p class="ec-news-date">2024</p>
+            <h3 class="ec-news-card-title">COFFRIENDLY TEAM Wins 3rd Place at BPC Preneur Fest UIN IB 2024</h3>
+            <p class="ec-news-excerpt">Won 3rd Place at the Preneur Fest UIN Imam Bonjol Padang 2024 Business Plan Competition with its salak seed coffee innovation.</p>
+            <a href="#contact" class="ec-news-more">More &rsaquo;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Scoped Section: Kalkulator Co-Firing & B2B ROI Enercyle -->
+  <section id="calculator" class="ec-calc-section" aria-labelledby="ec-calc-heading">
+    <div class="ec-calc-container">
+      <header class="ec-calc-header">
+        <span class="ec-calc-eyebrow">ROI &amp; Co-Firing Simulator</span>
+        <h2 class="ec-calc-title" id="ec-calc-heading">Kalkulator Co-Firing Enercyle</h2>
+        <p class="ec-calc-subtitle">
+          Simulasikan estimasi penghematan biaya bahan bakar dan pengurangan emisi CO₂ dengan substitusi biocoal berkalori tinggi Enercyle pada boiler industri Anda.
+        </p>
+      </header>
+
+      <div class="ec-calc-grid">
+        <!-- Input Panel -->
+        <div class="ec-calc-card">
+          <div class="ec-calc-block">
+            <h3 class="ec-calc-block-title">1. Pilih Preset Skala Industri</h3>
+            <div class="ec-calc-presets">
+              <button type="button" class="ec-calc-preset-btn is-active" onclick="ecSetPreset('ukm', this)">Boiler UKM (100 ton/bln)</button>
+              <button type="button" class="ec-calc-preset-btn" onclick="ecSetPreset('pabrik', this)">Pabrik Menengah (500 ton/bln)</button>
+              <button type="button" class="ec-calc-preset-btn" onclick="ecSetPreset('pltu', this)">Industri Besar / PLTU (2.000 ton/bln)</button>
+            </div>
+          </div>
+
+          <div class="ec-calc-block">
+            <h3 class="ec-calc-block-title">2. Profil Konsumsi &amp; Rasio Co-Firing</h3>
+            <div class="ec-calc-field">
+              <label class="ec-calc-label" for="ec-consumption">
+                <span>Konsumsi Batu Bara Saat Ini (ton/bulan)</span>
+              </label>
+              <input type="number" id="ec-consumption" class="ec-calc-input" value="100" min="1" step="10" oninput="ecCalculate()">
+            </div>
+            <div class="ec-calc-field">
+              <label class="ec-calc-label" for="ec-ratio">
+                <span>Rasio Substitusi Co-Firing Biocoal</span>
+                <span class="ec-calc-badge" id="ec-ratio-val">20%</span>
+              </label>
+              <input type="range" id="ec-ratio" class="ec-calc-range" value="20" min="5" max="100" step="5" oninput="ecCalculate()">
+            </div>
+          </div>
+
+          <div class="ec-calc-block">
+            <h3 class="ec-calc-block-title">3. Spesifikasi Kalor &amp; Harga (Ex-Works)</h3>
+            <div class="ec-calc-two-col">
+              <div class="ec-calc-field">
+                <label class="ec-calc-label" for="ec-coal-kcal">Kalor Batu Bara (kcal/kg)</label>
+                <input type="number" id="ec-coal-kcal" class="ec-calc-input" value="5300" min="1000" step="100" oninput="ecCalculate()">
+              </div>
+              <div class="ec-calc-field">
+                <label class="ec-calc-label" for="ec-coal-price">Harga Batu Bara (Rp/ton)</label>
+                <input type="number" id="ec-coal-price" class="ec-calc-input" value="4500000" min="100000" step="100000" oninput="ecCalculate()">
+              </div>
+              <div class="ec-calc-field">
+                <label class="ec-calc-label" for="ec-bio-kcal">Kalor Biocoal Enercyle (kcal/kg)</label>
+                <input type="number" id="ec-bio-kcal" class="ec-calc-input" value="5666" min="1000" step="100" oninput="ecCalculate()">
+              </div>
+              <div class="ec-calc-field">
+                <label class="ec-calc-label" for="ec-bio-price">Harga Biocoal Enercyle (Rp/ton)</label>
+                <input type="number" id="ec-bio-price" class="ec-calc-input" value="3800000" min="100000" step="100000" oninput="ecCalculate()">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="ec-calc-results">
+          <p class="ec-calc-res-eyebrow">Estimasi Penghematan Tahunan</p>
+          <p class="ec-calc-res-main" id="ec-res-annual-savings">Rp 0</p>
+          <p class="ec-calc-res-sub" id="ec-res-monthly-savings">Penghematan bulanan: Rp 0</p>
+
+          <div class="ec-calc-res-grid">
+            <div class="ec-calc-res-box">
+              <p class="ec-calc-res-label">Kebutuhan Biocoal / Bln</p>
+              <p class="ec-calc-res-value" id="ec-res-bio-tons">0 ton</p>
+            </div>
+            <div class="ec-calc-res-box">
+              <p class="ec-calc-res-label">Efisiensi Biaya Energi</p>
+              <p class="ec-calc-res-value" id="ec-res-efficiency">0%</p>
+            </div>
+            <div class="ec-calc-res-box">
+              <p class="ec-calc-res-label">Pengurangan CO₂ / Bln</p>
+              <p class="ec-calc-res-value" id="ec-res-co2-month">0 tCO₂e</p>
+            </div>
+            <div class="ec-calc-res-box">
+              <p class="ec-calc-res-label">Pengurangan CO₂ / Thn</p>
+              <p class="ec-calc-res-value" id="ec-res-co2-year">0 tCO₂e</p>
+            </div>
+          </div>
+
+          <a href="#" id="ec-wa-cta" class="ec-calc-wa-btn" target="_blank" rel="noopener">
+            Konsultasikan Hasil via WhatsApp &rarr;
+          </a>
+          <p class="ec-calc-note">
+            *Perhitungan menggunakan kesetaraan energi (kcal/kg) dan estimasi faktor emisi batu bara standar industri (≈ 2,42 tCO₂e/ton batu bara yang disubstitusi).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Scoped Section: Frequently Asked Questions (FAQ) -->
+  <section class="ec-faq-section" id="faq" aria-labelledby="ec-faq-heading">
+    <div class="ec-faq-container">
+      <header class="ec-faq-header">
+        <span class="ec-faq-eyebrow">FAQ</span>
+        <h2 class="ec-faq-title" id="ec-faq-heading">Frequently Asked Questions</h2>
+      </header>
+
+      <div class="ec-faq-list">
+        <!-- FAQ Item 01 -->
+        <div class="ec-faq-item">
+          <button type="button" class="ec-faq-trigger" aria-expanded="false" aria-controls="ec-faq-panel-1" id="ec-faq-trigger-1">
+            <span class="ec-faq-num">01</span>
+            <span class="ec-faq-question">What makes Enercyle biocoal comparable to Grade B coal?</span>
+            <span class="ec-faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="ec-faq-panel" id="ec-faq-panel-1" role="region" aria-labelledby="ec-faq-trigger-1">
+            <p class="ec-faq-answer">
+              Enercyle converts agricultural residues—such as rice straw, palm empty fruit bunches, and sawdust—combined with used cooking oil into high-calorie biocoal reaching 5,556–5,566 kcal/kg, providing a clean, low-emission drop-in alternative for industrial boilers and power plant co-firing.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 02 -->
+        <div class="ec-faq-item">
+          <button type="button" class="ec-faq-trigger" aria-expanded="false" aria-controls="ec-faq-panel-2" id="ec-faq-trigger-2">
+            <span class="ec-faq-num">02</span>
+            <span class="ec-faq-question">Can Enercyle biocoal be used directly in existing industrial boilers?</span>
+            <span class="ec-faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="ec-faq-panel" id="ec-faq-panel-2" role="region" aria-labelledby="ec-faq-trigger-2">
+            <p class="ec-faq-answer">
+              Yes. Our biocoal is engineered as a drop-in replacement designed for seamless co-firing in existing industrial boilers and PLTU facilities without requiring major equipment modifications.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 03 -->
+        <div class="ec-faq-item">
+          <button type="button" class="ec-faq-trigger" aria-expanded="false" aria-controls="ec-faq-panel-3" id="ec-faq-trigger-3">
+            <span class="ec-faq-num">03</span>
+            <span class="ec-faq-question">What is Coffriendly and how is it produced?</span>
+            <span class="ec-faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="ec-faq-panel" id="ec-faq-panel-3" role="region" aria-labelledby="ec-faq-trigger-3">
+            <p class="ec-faq-answer">
+              Coffriendly (Coffee for Ecofriendly) is our functional coffee brand crafted from roasted Pondoh salak seed powder. It upcycles agro-waste into a low-caffeine, high-antioxidant beverage under our circular economy principle.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 04 -->
+        <div class="ec-faq-item">
+          <button type="button" class="ec-faq-trigger" aria-expanded="false" aria-controls="ec-faq-panel-4" id="ec-faq-trigger-4">
+            <span class="ec-faq-num">04</span>
+            <span class="ec-faq-question">What services does Enercyle Solutions offer to industrial partners?</span>
+            <span class="ec-faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="ec-faq-panel" id="ec-faq-panel-4" role="region" aria-labelledby="ec-faq-trigger-4">
+            <p class="ec-faq-answer">
+              We provide end-to-end business consulting, energy transition planning, feasibility studies, and tailored sustainable industrial decarbonization strategies for factories, mills, and energy operators.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 05 -->
+        <div class="ec-faq-item">
+          <button type="button" class="ec-faq-trigger" aria-expanded="false" aria-controls="ec-faq-panel-5" id="ec-faq-trigger-5">
+            <span class="ec-faq-num">05</span>
+            <span class="ec-faq-question">How can businesses or researchers collaborate with Enercyle?</span>
+            <span class="ec-faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="ec-faq-panel" id="ec-faq-panel-5" role="region" aria-labelledby="ec-faq-trigger-5">
+            <p class="ec-faq-answer">
+              We welcome partnerships for pilot projects, feedstock supply, co-firing trials, and R&amp;D innovation. Reach out to our team via the Contact section to discuss tailored collaboration opportunities.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="ec-faq-footer">
+        Have other questions? <a href="#contact">Contact our team</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Scoped Footer Section -->
+  <footer class="ec-footer" id="contact" aria-label="Enercyle Footer">
+    <div class="ec-footer-container">
+      <div class="ec-footer-grid">
+        <div>
+          <a href="#home" class="ec-footer-brand">
+            <img
+              src="https://drive.google.com/thumbnail?id=1ttsjcywhaqtSFgZj3BxS34MHMe0yx-xv&sz=w1000"
+              alt="Enercyle Logo"
+              class="ec-footer-logo-img"
+              loading="lazy"
+            >
+          </a>
+          <p class="ec-footer-desc">
+            Enercyle transforms agricultural residues and used cooking oil into high-calorie biocoal and Coffriendly salak seed coffee building a better earth through circular economy.
+          </p>
+          <p class="ec-footer-badge">Available for Consultation</p>
+        </div>
+
+        <div>
+          <h4 class="ec-footer-heading">Products</h4>
+          <ul class="ec-footer-list">
+            <li><a href="#products" class="ec-footer-link">Enercyle High-Calorie Biocoal</a></li>
+            <li><a href="#products" class="ec-footer-link">Coffriendly Salak Seed Coffee</a></li>
+            <li class="ec-footer-note">New circular product coming soon</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="ec-footer-heading">Company</h4>
+          <ul class="ec-footer-list">
+            <li><a href="#home" class="ec-footer-link">Home</a></li>
+            <li><a href="#about" class="ec-footer-link">About Us</a></li>
+            <li><a href="#news" class="ec-footer-link">News</a></li>
+            <li><a href="#products" class="ec-footer-link">Product</a></li>
+            <li><a href="#faq" class="ec-footer-link">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="ec-footer-heading">Contact</h4>
+          <address class="ec-footer-address">
+            <strong>Enercyle Office</strong><br>
+            1st Floor, Pilot Plant Building, Faculty of Agricultural Technology (FATETA)<br>
+            Universitas Andalas, Limau Manis Campus<br>
+            Pauh District, Padang, West Sumatra 25163 Indonesia
+          </address>
+          <div class="ec-footer-contact-links">
+            <a href="mailto:enercyle@gmail.com">enercyle@gmail.com</a>
+            <a href="https://wa.me/6283851961762" target="_blank" rel="noopener">+62 838-5196-1762</a>
+            <a href="https://www.instagram.com/enercyle.id" target="_blank" rel="noopener">Instagram: @enercyle.id</a>
+            <a href="https://enercyle.web.id" target="_blank" rel="noopener">enercyle.web.id</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="ec-footer-divider">
+      <p class="ec-footer-bottom">© 2026 Enercyle. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const VIDEO_1080 = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e02bb27f-80d8-445f-a03e-1b609dac4261.mp4';
+      const VIDEO_720 = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e8eb434f-d097-4b1b-b9e6-c8b46fa43040.mp4';
+
+      const track = document.getElementById('home');
+      const lastBlock = document.getElementById('last-block');
+      const video = document.getElementById('hero-video');
+
+      // Select 720p for screens <= 900px or Save-Data mode
+      const saveData = navigator.connection && navigator.connection.saveData;
+      const use720 = window.innerWidth <= 900 || saveData;
+      video.src = use720 ? VIDEO_720 : VIDEO_1080;
+
+      // Layout metrics
+      let trackTop = 0;
+      let lastBlockBottom = 0;
+      let endDist = 1;
+      let knee = 0.5;
+      let viewportH = window.innerHeight;
+
+      // Scrubbing state
+      let targetTime = 0;
+      let currentTime = 0;
+      let pendingSeek = false;
+      let isRecorderMode = new URLSearchParams(window.location.search).get('rec') === '1';
+
+      function clamp(val, min = 0, max = 1) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function measure() {
+        viewportH = window.innerHeight;
+        // Temporarily clear height so offsetTop / getBoundingClientRect are natural
+        const prevHeight = track.style.height;
+        track.style.height = 'auto';
+
+        const trackRect = track.getBoundingClientRect();
+        trackTop = trackRect.top + window.scrollY;
+
+        const lastRect = lastBlock.getBoundingClientRect();
+        lastBlockBottom = (lastRect.bottom + window.scrollY) - trackTop;
+
+        endDist = lastBlockBottom + 0.75 * viewportH;
+        track.style.height = `${endDist + viewportH}px`;
+        knee = clamp(lastBlockBottom / endDist, 0.01, 0.99);
+
+        if (prevHeight !== track.style.height) {
+          updateTargetFromScroll();
+        }
+      }
+
+      function progressToClipProgress(p) {
+        if (p < knee) {
+          return (p / knee) * 0.46;
+        }
+        return 0.46 + ((p - knee) / (1 - knee)) * 0.54;
+      }
+
+      function progressToTime(p) {
+        const dur = (video.duration && isFinite(video.duration)) ? video.duration : 5.04;
+        const maxTime = Math.max(0, dur - 1 / 48);
+        return clamp(progressToClipProgress(clamp(p, 0, 1)), 0, 1) * maxTime;
+      }
+
+      function updateTargetFromScroll() {
+        const p = clamp((window.scrollY - trackTop) / endDist, 0, 1);
+        targetTime = progressToTime(p);
+      }
+
+      function trySeek(time) {
+        if (!video.readyState || video.readyState < 1) return;
+        if (video.seeking) {
+          pendingSeek = true;
+          return;
+        }
+        if (Math.abs(video.currentTime - time) > 1 / 60) {
+          video.currentTime = time;
+          pendingSeek = false;
+        }
+      }
+
+      video.addEventListener('seeked', function () {
+        if (pendingSeek) {
+          pendingSeek = false;
+          if (Math.abs(video.currentTime - currentTime) > 1 / 60) {
+            video.currentTime = currentTime;
+          }
+        }
+      });
+
+      video.addEventListener('loadedmetadata', function () {
+        updateTargetFromScroll();
+        currentTime = targetTime;
+        trySeek(currentTime);
+      });
+
+      // Smoothing RAF loop
+      function raf() {
+        if (!isRecorderMode) {
+          updateTargetFromScroll();
+          currentTime += (targetTime - currentTime) * 0.22;
+          trySeek(currentTime);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
+      window.addEventListener('resize', measure, { passive: true });
+      window.addEventListener('orientationchange', measure, { passive: true });
+
+      // Initial measurement and loop start
+      measure();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measure);
+      }
+      requestAnimationFrame(raf);
+
+      // ========================================================================
+      // Recorder mode (?rec=1)
+      // ========================================================================
+      // Cubic-bezier(.45, .05, .55, .95) evaluator
+      function cubicBezier(p1x, p1y, p2x, p2y) {
+        return function (t) {
+          // Newton-Raphson to solve x(u) = t
+          let u = t;
+          for (let i = 0; i < 6; i++) {
+            const cx = 3 * p1x;
+            const bx = 3 * (p2x - p1x) - cx;
+            const ax = 1 - cx - bx;
+            const x = ((ax * u + bx) * u + cx) * u - t;
+            const dx = (3 * ax * u + 2 * bx) * u + cx;
+            if (Math.abs(dx) < 1e-6) break;
+            u -= x / dx;
+          }
+          u = clamp(u, 0, 1);
+          const cy = 3 * p1y;
+          const by = 3 * (p2y - p1y) - cy;
+          const ay = 1 - cy - by;
+          return ((ay * u + by) * u + cy) * u;
+        };
+      }
+
+      const recEase = cubicBezier(0.45, 0.05, 0.55, 0.95);
+
+      // Deterministic frame-by-frame hook
+      window.__recTime = function (vid, t) {
+        const totalDur = 6.5;
+        const norm = clamp(t / totalDur, 0, 1);
+        let p = 0;
+        if (norm <= 0.03) {
+          p = 0;
+        } else if (norm >= 0.94) {
+          p = 1;
+        } else {
+          p = recEase((norm - 0.03) / (0.94 - 0.03));
+        }
+
+        const scrollTarget = trackTop + p * (endDist + 0.9 * viewportH);
+        window.scrollTo(0, scrollTarget);
+
+        const trackP = clamp((scrollTarget - trackTop) / endDist, 0, 1);
+        const clipTime = progressToTime(trackP);
+        currentTime = clipTime;
+        targetTime = clipTime;
+        if (vid && Math.abs(vid.currentTime - clipTime) > 1 / 60) {
+          vid.currentTime = clipTime;
+        }
+        return clipTime;
+      };
+
+      if (isRecorderMode) {
+        const recDuration = 6500;
+        const dummy = document.createElement('div');
+        dummy.style.cssText = 'position:fixed;opacity:0;pointer-events:none;width:1px;height:1px;';
+        document.body.appendChild(dummy);
+
+        const anim = dummy.animate(
+          [
+            { transform: 'translateX(0px)', offset: 0 },
+            { transform: 'translateX(0px)', offset: 0.03 },
+            { transform: 'translateX(1px)', offset: 0.94, easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)' },
+            { transform: 'translateX(1px)', offset: 1 }
+          ],
+          { duration: recDuration, fill: 'forwards', iterations: 1 }
+        );
+
+        function recLoop() {
+          const curMs = anim.currentTime || 0;
+          window.__recTime(video, curMs / 1000);
+          if (curMs < recDuration) {
+            requestAnimationFrame(recLoop);
+          }
+        }
+        requestAnimationFrame(recLoop);
+      }
+
+      // Reveal / Fade-up observer for About Us text
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Scoped entrance animation for Product & Services (.ec-results-section)
+      const ecSection = document.getElementById('products');
+      if (ecSection) {
+        const ecWords = ecSection.querySelectorAll('.ec-headline .ec-word');
+        ecWords.forEach(function (word, idx) {
+          word.style.transitionDelay = (idx * 55) + 'ms';
+        });
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          ecSection.classList.add('is-visible');
+        } else {
+          const ecObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  ecSection.classList.add('is-visible');
+                  ecObserver.unobserve(ecSection);
+                }
+              });
+            },
+            { threshold: 0.16 }
+          );
+          ecObserver.observe(ecSection);
+        }
+      }
+    })();
+
+    // Isolated Accordion Logic for FAQ (.ec-faq-item)
+    (function () {
+      const faqItems = document.querySelectorAll('.ec-faq-item');
+      if (!faqItems.length) return;
+
+      faqItems.forEach(function (item) {
+        const trigger = item.querySelector('.ec-faq-trigger');
+        const panel = item.querySelector('.ec-faq-panel');
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener('click', function () {
+          const isOpen = item.classList.contains('is-open');
+
+          // Close all other open items
+          faqItems.forEach(function (other) {
+            if (other !== item && other.classList.contains('is-open')) {
+              const otherTrigger = other.querySelector('.ec-faq-trigger');
+              const otherPanel = other.querySelector('.ec-faq-panel');
+              other.classList.remove('is-open');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+              if (otherPanel) otherPanel.style.maxHeight = null;
+            }
+          });
+
+          // Toggle clicked item
+          if (isOpen) {
+            item.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+            panel.style.maxHeight = null;
+          } else {
+            item.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // Keep open panel height accurate on window resize
+      window.addEventListener('resize', function () {
+        faqItems.forEach(function (item) {
+          if (item.classList.contains('is-open')) {
+            const panel = item.querySelector('.ec-faq-panel');
+            if (panel) panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      }, { passive: true });
+    })();
+
+    // Isolated Scroll Counter Logic for Enercyle by Number (.ec-num-section)
+    (function () {
+      const section = document.querySelector('.ec-num-section');
+      const items = document.querySelectorAll('.ec-num-item');
+      const counters = document.querySelectorAll('.ec-count');
+      if (!section || !counters.length) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let animated = false;
+
+      function formatNumber(val, format) {
+        const rounded = Math.round(val);
+        return format === 'comma' ? rounded.toLocaleString('en-US') : String(rounded);
+      }
+
+      function runAnimations() {
+        if (animated) return;
+        animated = true;
+
+        items.forEach((item) => item.classList.add('is-visible'));
+
+        counters.forEach((el) => {
+          const target = parseFloat(el.getAttribute('data-target')) || 0;
+          const suffix = el.getAttribute('data-suffix') || '';
+          const format = el.getAttribute('data-format') || '';
+
+          if (prefersReduced) {
+            el.textContent = formatNumber(target, format) + suffix;
+            return;
+          }
+
+          const duration = 1400;
+          const startTime = performance.now();
+
+          function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = formatNumber(target * eased, format) + suffix;
+
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              el.textContent = formatNumber(target, format) + suffix;
+            }
+          }
+
+          requestAnimationFrame(update);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              runAnimations();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+        observer.observe(section);
+      } else {
+        runAnimations();
+      }
+    })();
+
+    // Isolated Mobile Menu Logic for Floating Navbar (.ec-nav-wrapper)
+    (function () {
+      const toggle = document.getElementById('ecNavToggle');
+      const mobileMenu = document.getElementById('ecNavMobile');
+      if (!toggle || !mobileMenu) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // Isolated Calculator Logic for Co-Firing & B2B ROI (.ec-calc-section)
+    const EC_WA_NUMBER = '6283851961762';
+
+    function ecFormatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function ecSetPreset(preset, btn) {
+      const consumptionEl = document.getElementById('ec-consumption');
+      const ratioEl = document.getElementById('ec-ratio');
+      if (!consumptionEl || !ratioEl) return;
+
+      if (preset === 'ukm') {
+        consumptionEl.value = 100;
+        ratioEl.value = 20;
+      } else if (preset === 'pabrik') {
+        consumptionEl.value = 500;
+        ratioEl.value = 30;
+      } else if (preset === 'pltu') {
+        consumptionEl.value = 2000;
+        ratioEl.value = 15;
+      }
+
+      document.querySelectorAll('.ec-calc-preset-btn').forEach(function (el) {
+        el.classList.remove('is-active');
+      });
+      if (btn) btn.classList.add('is-active');
+
+      ecCalculate();
+    }
+
+    function ecCalculate() {
+      const consumption = Math.max(0, parseFloat(document.getElementById('ec-consumption')?.value) || 0);
+      const ratioPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('ec-ratio')?.value) || 0));
+      const coalKcal = Math.max(1, parseFloat(document.getElementById('ec-coal-kcal')?.value) || 5300);
+      const coalPrice = Math.max(0, parseFloat(document.getElementById('ec-coal-price')?.value) || 4500000);
+      const bioKcal = Math.max(1, parseFloat(document.getElementById('ec-bio-kcal')?.value) || 5666);
+      const bioPrice = Math.max(0, parseFloat(document.getElementById('ec-bio-price')?.value) || 3800000);
+
+      const ratioValEl = document.getElementById('ec-ratio-val');
+      if (ratioValEl) ratioValEl.textContent = ratioPct + '%';
+
+      const replacedCoalTons = consumption * (ratioPct / 100);
+      // Energy-equivalent biocoal tonnage (kcal/kg basis)
+      const neededBioTons = replacedCoalTons * (coalKcal / bioKcal);
+
+      const replacedCoalCost = replacedCoalTons * coalPrice;
+      const neededBioCost = neededBioTons * bioPrice;
+      const monthlySavings = replacedCoalCost - neededBioCost;
+      const annualSavings = monthlySavings * 12;
+
+      const totalBaselineCost = consumption * coalPrice;
+      const efficiencyPct = totalBaselineCost > 0 ? (monthlySavings / totalBaselineCost) * 100 : 0;
+
+      // Estimated CO2 reduction (2.42 tCO2e per ton of coal displaced)
+      const co2Month = replacedCoalTons * 2.42;
+      const co2Year = co2Month * 12;
+
+      document.getElementById('ec-res-annual-savings').textContent = ecFormatRupiah(annualSavings);
+      document.getElementById('ec-res-monthly-savings').textContent = 'Penghematan bulanan: ' + ecFormatRupiah(monthlySavings);
+      document.getElementById('ec-res-bio-tons').textContent = neededBioTons.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' ton';
+      document.getElementById('ec-res-efficiency').textContent = efficiencyPct.toFixed(1) + '%';
+      document.getElementById('ec-res-co2-month').textContent = co2Month.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' tCO₂e';
+      document.getElementById('ec-res-co2-year').textContent = co2Year.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' tCO₂e';
+
+      const waBtn = document.getElementById('ec-wa-cta');
+      if (waBtn) {
+        const msg =
+          'Halo Tim Enercyle, saya baru mensimulasikan Kalkulator Co-Firing:\n' +
+          '- Konsumsi batu bara: ' + consumption + ' ton/bulan\n' +
+          '- Rasio co-firing: ' + ratioPct + '%\n' +
+          '- Estimasi kebutuhan biocoal: ' + neededBioTons.toFixed(1) + ' ton/bulan\n' +
+          '- Estimasi penghematan/tahun: ' + ecFormatRupiah(annualSavings) + '\n' +
+          '- Estimasi reduksi CO₂/tahun: ' + co2Year.toFixed(1) + ' tCO₂e\n' +
+          'Mohon info lebih lanjut mengenai uji coba co-firing.';
+        waBtn.href = 'https://wa.me/' + EC_WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      }
+    }
+
+    // Run initial calculation on load
+    ecCalculate();
+  </script>
+</body>
+</html>

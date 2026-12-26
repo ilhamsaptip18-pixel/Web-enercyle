@@ -1,0 +1,6 @@
+{
+  "name": "Enercyle | Inovasi Biocoal & Energi Sirkular Indonesia",
+  "description": "Startup climate-tech Indonesia yang mengonversi limbah biomassa pertanian menjadi High Calorie Biocoal berkalori tinggi untuk substitusi batubara fosil industri & co-firing PLTU.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

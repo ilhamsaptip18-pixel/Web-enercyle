@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+:root {
+  /* Responsive design unit based on 1280x800 frame */
+  --u: min(calc(100vh / 800), calc(100vw / 716));
+  --ec-cream: #F8FAFC;
+  --ec-white: #FFFFFF;
+  --ec-body: rgba(248, 250, 252, 0.92);
+  --ec-bg: #0a0b0c;
+  --ec-ink: #0F172A;
+  --ec-primary: #0B3B2B;
+  --ec-primary-mid: #165B43;
+  --ec-primary-dark: #07261C;
+  --ec-forest: #165B43;
+  --ec-accent: #10B981;
+  --ec-muted: #475569;
+  --ec-on-dark-muted: #CBD5E1;
+  --ec-surface: #FFFFFF;
+  --ec-surface-soft: #F8FAFC;
+  --ec-border-soft: #E2E8F0;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --shadow-headline: 0 calc(12 * var(--u)) calc(32 * var(--u)) rgba(0, 0, 0, 0.52);
+  --shadow-ui: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.5);
+  --shadow-eyebrow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.52);
+}
+
+@layer base {
+  html {
+    background-color: var(--ec-bg);
+    color: var(--ec-white);
+    font-family: var(--font-ui);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: var(--ec-ink);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  section[id],
+  main[id],
+  footer[id],
+  div[id="about"] {
+    scroll-margin-top: 88px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Hero Scroll Track & Sticky Video Scene
+   ========================================================================== */
+.hero-track {
+  position: relative;
+  width: 100%;
+  background-color: var(--ec-bg);
+}
+
+.hero-scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background-color: var(--ec-bg);
+}
+
+.hero-scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  display: block;
+}
+
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0.06) 28%,
+    rgba(0, 0, 0, 0.06) 72%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-intro {
+  position: absolute;
+  top: calc(940 / 8 * 1vh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(1280 * var(--u)), 100%);
+  text-align: center;
+  padding: 0 calc(20 * var(--u));
+}
+
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: max(11px, calc(8.5 * var(--u)));
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ec-cream);
+  text-shadow: var(--shadow-eyebrow);
+  margin-bottom: calc(16 * var(--u));
+  display: block;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(56 * var(--u));
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--ec-white);
+  text-shadow: var(--shadow-headline);
+  letter-spacing: -0.025em;
+}
+
+.hero-headline span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-feature {
+  position: absolute;
+  width: calc(300 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-feature-icon {
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  margin-bottom: calc(26 * var(--u));
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.45));
+  flex-shrink: 0;
+}
+
+.hero-feature-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: calc(19.6 * var(--u));
+  line-height: calc(21 * var(--u));
+  text-transform: uppercase;
+  color: var(--ec-white);
+  text-shadow: var(--shadow-ui);
+  margin-bottom: calc(12 * var(--u));
+}
+
+.hero-feature-body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: calc(12.6 * var(--u));
+  line-height: calc(16.4 * var(--u));
+  color: var(--ec-body);
+  text-shadow: var(--shadow-ui);
+}
+
+.hero-feature--left {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.hero-feature--right {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.hero-feature--r1-left {
+  top: calc(1500 / 8 * 1vh);
+  right: calc(50% + 78 * var(--u));
+}
+
+.hero-feature--r1-right {
+  top: calc(1500 / 8 * 1vh);
+  left: calc(50% + 78 * var(--u));
+}
+
+.hero-feature--r2-left {
+  top: calc(1759 / 8 * 1vh);
+  right: calc(50% + 88 * var(--u));
+}
+
+.hero-feature--r2-right {
+  top: calc(1759 / 8 * 1vh);
+  left: calc(50% + 88 * var(--u));
+}
+
+@media (max-width: 640px), (orientation: portrait) {
+  :root {
+    --u: min(calc(100vw / 390), 1.6px);
+  }
+
+  .hero-overlay {
+    position: relative;
+    top: auto;
+    left: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 112vh 22px 0;
+    margin-top: -100vh;
+    margin-top: -100lvh;
+  }
+
+  .hero-intro {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    padding: 0;
+  }
+
+  .hero-headline {
+    font-size: clamp(34px, calc(46 * var(--u)), 72px);
+    line-height: 1.15;
+  }
+
+  .hero-headline span {
+    white-space: normal;
+  }
+
+  .hero-feature,
+  .hero-feature--left,
+  .hero-feature--right,
+  .hero-feature--r1-left,
+  .hero-feature--r1-right,
+  .hero-feature--r2-left,
+  .hero-feature--r2-right {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-feature--r1-left {
+    margin-top: 24vh;
+  }
+
+  .hero-feature + .hero-feature {
+    margin-top: 15vh;
+  }
+
+  .hero-feature-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
+  }
+
+  .hero-feature-title {
+    font-size: 20px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .hero-feature-body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+/* ==========================================================================
+   Trust / Mission Cloud Fade Transition
+   ========================================================================== */
+.trust-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -34vh;
+  background-color: #FFFFFF;
+  color: var(--ec-ink);
+}
+
+.trust-section::before {
+  content: "";
+  position: absolute;
+  top: -34vh;
+  left: 0;
+  right: 0;
+  height: 34vh;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Partner Logo Marquee
+   ========================================================================== */
+.marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ec-marquee-scroll 29s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ec-marquee-scroll {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* ==========================================================================
+   Product Stacked Paper Layer Effect
+   ========================================================================== */
+.ec-paper {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 4px;
+  bottom: 8px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.22);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.ec-paper--back {
+  transform: translateY(-10px) scale(0.92) rotate(-2.2deg);
+  opacity: 0.55;
+}
+
+.ec-paper--mid {
+  transform: translateY(-5px) scale(0.96) rotate(1.6deg);
+  opacity: 0.8;
+}
+
+.ec-card-group:hover .ec-paper--back {
+  transform: translateY(-15px) scale(0.94) rotate(-3.8deg);
+  opacity: 0.72;
+}
+
+.ec-card-group:hover .ec-paper--mid {
+  transform: translateY(-8px) scale(0.975) rotate(2.8deg);
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   Reveal Up Animation
+   ========================================================================== */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .ec-paper,
+  .marquee-track {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
