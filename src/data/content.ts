@@ -35,7 +35,7 @@ export const CONTACT_INFO = {
 export const PARTNERS: PartnerItem[] = [
   {
     name: 'Pertamina',
-    logo: 'https://drive.google.com/thumbnail?id=1Y2Psqo2WNtl8mzL4Zr5a2VzOKDEkuCbI&sz=w400',
+    logo: 'https://drive.google.com/thumbnail?id=1vlCQY6aiTzd-H99_A214o95-rXJZBGgG&sz=w400',
   },
   {
     name: 'Partner Ecosystem',
