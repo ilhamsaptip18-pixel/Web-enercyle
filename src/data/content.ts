@@ -34,15 +34,15 @@ export const CONTACT_INFO = {
 
 export const PARTNERS: PartnerItem[] = [
   {
-    name: 'Founders Arena',
-    logo: 'https://drive.google.com/thumbnail?id=1yAWIdq8lBvB9T8MeP5n7bOOVj5NKy1f-&sz=w400',
+    name: 'Pertamina',
+    logo: 'https://drive.google.com/thumbnail?id=1Y2Psqo2WNtl8mzL4Zr5a2VzOKDEkuCbI&sz=w400',
   },
   {
     name: 'Partner Ecosystem',
     logo: 'https://drive.google.com/thumbnail?id=1mfigJz5z-TFMLkqEjQTzQsbg1qQfIUFY&sz=w400',
   },
   {
-    name: 'IATC',
+    name: 'Founders Arena',
     logo: 'https://drive.google.com/thumbnail?id=1YRl0LUQA2J-5SXoD-3ZE8a44DbNT0GqR&sz=w400',
   },
   {
@@ -55,7 +55,31 @@ export const PARTNERS: PartnerItem[] = [
   },
   {
     name: 'Ecosystem Partner',
-    logo: 'https://drive.google.com/thumbnail?id=1lyZToDVf_dndx98aR3qXT3UpHxi-lghX&sz=w400',
+    logo: 'https://drive.google.com/thumbnail?id=1q9nV0YQJz-vqbR3BMBgq5tm_-LTi_Sds&sz=w400',
+  },
+  {
+    name: 'TIP Unand',
+    logo: 'https://drive.google.com/thumbnail?id=1oshzV_-yopLuIYMevWZ5vZ-JQXEfpczB&sz=w400',
+  },
+  {
+    name: 'SFI',
+    logo: 'https://drive.google.com/thumbnail?id=1AgUGvADoPjhFKhthWq4IP-auMVlGlZWi&sz=w400',
+  },
+  {
+    name: 'SK Innovation',
+    logo: 'https://drive.google.com/thumbnail?id=1LyCWZe7TuXoyyHQ5KKL2nQmLKwbnqygG&sz=w400',
+  },
+  {
+    name: 'MajuOn',
+    logo: 'https://drive.google.com/thumbnail?id=1yDIKboEu9E0HtpBa-69MuqDpweOdVxlj&sz=w400',
+  },
+  {
+    name: 'PATPI',
+    logo: 'https://drive.google.com/thumbnail?id=1YCM9mic_uZeld7g-V8AwExu9l3zPtM3X&sz=w400',
+  },
+  {
+    name: 'HIPMI UNAND',
+    logo: 'https://drive.google.com/thumbnail?id=1qGkcqYbiS2JiIk_z8kqCV5gc_ChxLd4h&sz=w400',
   },
 ];
 
